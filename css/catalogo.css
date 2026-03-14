@@ -277,6 +277,63 @@ body {
   margin-right: 6px;
 }
 
+/* ── PRODUCT DESCRIPTION ── */
+.product-card-desc {
+  font-size: 0.75rem;
+  color: #777;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── PRODUCT TAGS ── */
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.product-tag {
+  font-size: 0.65rem;
+  background: var(--blush);
+  color: var(--rose-gold);
+  border: 1px solid rgba(183,110,121,0.3);
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* ── FEATURED CARD ── */
+.product-card.featured {
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 32px rgba(201,168,76,0.15);
+}
+.product-featured-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--gold);
+  color: var(--charcoal);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+
+/* ── PRICE UNIT ── */
+.price-unit {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #aaa;
+}
+
 /* ════════════════════════════════════════
    BOUQUET BUILDER
 ═══════════════════════════════════════════ */
