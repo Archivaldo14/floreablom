@@ -1615,8 +1615,64 @@ input, textarea, select {
   border-radius: 3px;
 }
 
-/* ─── 22. SELECTION ──────────────────────────────────────────── */
-::selection {
+/* ─── 23. REAL PRODUCT IMAGES ────────────────────────────────── */
+.product-card__img-real {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--dur-slow) var(--ease-out);
+  border-radius: 0;
+}
+
+.product-card:hover .product-card__img-real {
+  transform: scale(1.06);
+}
+
+/* Fallback emoji hidden by default when image loads */
+.product-card__emoji--fallback {
+  display: none;
+  position: absolute;
+  font-size: 5rem;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.12));
+}
+
+/* Modal real image */
+.modal-visual {
+  position: relative;
+  height: 280px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  margin-bottom: var(--sp-6);
+}
+
+.modal-img-real {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Social wall real images */
+.social-item__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.social-item:hover .social-item__img { transform: scale(1.06); }
+
   background: var(--color-blush);
   color: var(--color-dark);
 }

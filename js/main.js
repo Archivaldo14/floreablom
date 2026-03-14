@@ -15,20 +15,22 @@ const CONFIG = {
 };
 
 /* ─── INSTAGRAM SOCIAL WALL DATA ─────────────────────────────── */
-// Reemplaza los datos con los de tus posts reales de Instagram
+// Para usar tus propias fotos: agrega "imagen" con la ruta de tu foto
+// Ejemplo:  imagen: "assets/images/insta-1.jpg"
+// Si no hay imagen, se usa el emoji como placeholder
 const SOCIAL_POSTS = [
-  { emoji: "🌹", bg: "linear-gradient(135deg,#fde8e8,#f5c6c0)", label: "Rose Gold Dome" },
-  { emoji: "💐", bg: "linear-gradient(135deg,#fde8ec,#f5b8c4)", label: "Bouquet Blush" },
-  { emoji: "🖤", bg: "linear-gradient(135deg,#2c2c2c,#4a4a4a)", label: "Black Velvet" },
-  { emoji: "✨", bg: "linear-gradient(135deg,#e8f4f8,#b8d4e8)", label: "Crystal Aurora" },
-  { emoji: "💜", bg: "linear-gradient(135deg,#f5e6fa,#c084fc)", label: "Lavender Dream" },
-  { emoji: "🏆", bg: "linear-gradient(135deg,#fef3c7,#d97706)", label: "Gold Edition" },
-  { emoji: "💗", bg: "linear-gradient(135deg,#fce4ec,#f8bbd0)", label: "Rose Quartz" },
-  { emoji: "💚", bg: "linear-gradient(135deg,#d1fae5,#059669)", label: "Emerald Forest" },
-  { emoji: "❤️", bg: "linear-gradient(135deg,#fde8e8,#e53e3e)", label: "Scarlet Passion" },
-  { emoji: "🤍", bg: "linear-gradient(135deg,#f8f8f8,#e8e8e8)", label: "White Gardenia" },
-  { emoji: "🌟", bg: "linear-gradient(135deg,#fef9e7,#f9d04a)", label: "Golden Hour" },
-  { emoji: "🎁", bg: "linear-gradient(135deg,#1a1a2e,#c9a96e)", label: "Obsidian Box" }
+  { imagen: null, emoji: "🌹", bg: "linear-gradient(135deg,#fde8e8,#f5c6c0)",  label: "Rose Gold Dome",   url: "" },
+  { imagen: null, emoji: "💐", bg: "linear-gradient(135deg,#fde8ec,#f5b8c4)",  label: "Bouquet Blush",   url: "" },
+  { imagen: null, emoji: "🖤", bg: "linear-gradient(135deg,#2c2c2c,#4a4a4a)",  label: "Black Velvet",    url: "" },
+  { imagen: null, emoji: "✨", bg: "linear-gradient(135deg,#e8f4f8,#b8d4e8)",  label: "Crystal Aurora",  url: "" },
+  { imagen: null, emoji: "💜", bg: "linear-gradient(135deg,#f5e6fa,#c084fc)",  label: "Lavender Dream",  url: "" },
+  { imagen: null, emoji: "🏆", bg: "linear-gradient(135deg,#fef3c7,#d97706)",  label: "Gold Edition",    url: "" },
+  { imagen: null, emoji: "💗", bg: "linear-gradient(135deg,#fce4ec,#f8bbd0)",  label: "Rose Quartz",     url: "" },
+  { imagen: null, emoji: "💚", bg: "linear-gradient(135deg,#d1fae5,#059669)",  label: "Emerald Forest",  url: "" },
+  { imagen: null, emoji: "❤️", bg: "linear-gradient(135deg,#fde8e8,#e53e3e)", label: "Scarlet Passion",  url: "" },
+  { imagen: null, emoji: "🤍", bg: "linear-gradient(135deg,#f8f8f8,#e8e8e8)",  label: "White Gardenia",  url: "" },
+  { imagen: null, emoji: "🌟", bg: "linear-gradient(135deg,#fef9e7,#f9d04a)",  label: "Golden Hour",     url: "" },
+  { imagen: null, emoji: "🎁", bg: "linear-gradient(135deg,#1a1a2e,#c9a96e)",  label: "Obsidian Box",    url: "" }
 ];
 
 /* ─── DOM HELPERS ────────────────────────────────────────────── */
@@ -103,9 +105,21 @@ function buildProductCard(product) {
     ? `<span class="product-card__badge product-card__badge--${product.badgeType}">${product.badge}</span>`
     : "";
 
+  // Decide: imagen real o emoji placeholder
+  const visualContent = product.imagen
+    ? `<img
+         src="${product.imagen}"
+         alt="${product.nombre}"
+         class="product-card__img-real"
+         loading="lazy"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+       />
+       <span class="product-card__emoji product-card__emoji--fallback" role="img" aria-hidden="true">${product.emoji}</span>`
+    : `<span class="product-card__emoji" role="img" aria-label="${product.nombre}">${product.emoji}</span>`;
+
   card.innerHTML = `
     <div class="product-card__visual" style="background:${product.gradiente};">
-      <span class="product-card__emoji" role="img" aria-label="${product.nombre}">${product.emoji}</span>
+      ${visualContent}
       ${badgeHTML}
       <button class="product-card__quick" data-id="${product.id}" aria-label="Vista rápida de ${product.nombre}">
         Vista rápida
@@ -188,10 +202,19 @@ function openModal(productId) {
   const overlay = $("#modalOverlay");
   const body    = $("#modalBody");
 
+  // Modal visual: imagen real o emoji
+  const modalVisual = product.imagen
+    ? `<div class="modal-visual" style="background:${product.gradiente};" role="img" aria-label="${product.nombre}">
+         <img src="${product.imagen}" alt="${product.nombre}" class="modal-img-real"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+         <span style="display:none;font-size:7rem;">${product.emoji}</span>
+       </div>`
+    : `<div class="modal-visual" style="background:${product.gradiente};" role="img" aria-label="${product.nombre}">
+         ${product.emoji}
+       </div>`;
+
   body.innerHTML = `
-    <div class="modal-visual" style="background:${product.gradiente};" role="img" aria-label="${product.nombre}">
-      ${product.emoji}
-    </div>
+    ${modalVisual}
     <p class="modal-category">${product.categoria}</p>
     <h2 class="modal-title" id="modalTitle">${product.nombre}</h2>
     <p class="modal-desc">${product.descripcion}</p>
@@ -314,16 +337,22 @@ function initSocialWall() {
 
   SOCIAL_POSTS.forEach(post => {
     const a = document.createElement("a");
-    a.href    = CONFIG.instagramUrl;
+    // Si el post tiene URL propia (post individual de Instagram), úsala; si no, va al perfil general
+    a.href    = post.url || CONFIG.instagramUrl;
     a.target  = "_blank";
     a.rel     = "noopener noreferrer";
     a.className = "social-item fade-up";
     a.setAttribute("aria-label", `Ver en Instagram: ${post.label}`);
 
+    // Contenido del post: imagen real o emoji placeholder
+    const innerContent = post.imagen
+      ? `<img src="${post.imagen}" alt="${post.label}" class="social-item__img"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+         <div class="social-item__inner" style="background:${post.bg};display:none;">${post.emoji}</div>`
+      : `<div class="social-item__inner" style="background:${post.bg};">${post.emoji}</div>`;
+
     a.innerHTML = `
-      <div class="social-item__inner" style="background:${post.bg};">
-        ${post.emoji}
-      </div>
+      ${innerContent}
       <div class="social-item__overlay" aria-hidden="true">
         <i class="fab fa-instagram"></i>
       </div>

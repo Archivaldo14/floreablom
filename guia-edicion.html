@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de Edición — Florea Bloomart</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --rose:    #c8847c;
+      --gold:    #c9a96e;
+      --dark:    #1a1a1a;
+      --ivory:   #faf8f5;
+      --cream:   #f5f0e8;
+      --border:  #e8e0d8;
+      --green:   #059669;
+      --blue:    #2563eb;
+      --text:    #3d3d3d;
+      --light:   #7a7a7a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      background: var(--ivory);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--blue); }
+
+    /* Layout */
+    .guide-header {
+      background: var(--dark);
+      color: white;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .guide-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+    }
+    .guide-header h1 em { color: #c8847c; font-style: italic; }
+    .guide-header a {
+      color: #c9a96e;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid #c9a96e;
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .guide-header a:hover { background: #c9a96e; color: #1a1a1a; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Sidebar + content */
+    .guide-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2.5rem;
+      padding: 3rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    @media (max-width: 700px) { .guide-layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+    }
+    .sidebar h4 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 1rem;
+    }
+    .sidebar ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .sidebar a {
+      font-size: 0.875rem;
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: var(--cream);
+      border-left-color: var(--rose);
+      color: var(--dark);
+    }
+
+    /* Sections */
+    .guide-section {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+    }
+    .guide-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .guide-section h2 .icon {
+      width: 36px; height: 36px;
+      background: var(--cream);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .guide-section > p { color: var(--light); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .guide-section h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    /* Steps */
+    .steps { display: flex; flex-direction: column; gap: 1rem; }
+    .step {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .step-num {
+      width: 32px; height: 32px;
+      background: var(--dark);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .step-content { padding-top: 4px; }
+    .step-content strong { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+    .step-content p { font-size: 0.9rem; color: var(--light); }
+
+    /* Code blocks */
+    pre, code {
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-size: 0.85rem;
+    }
+    .code-block {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 1.25rem 1.5rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 1rem 0;
+      position: relative;
+    }
+    .code-block .comment { color: #6c7086; }
+    .code-block .key    { color: #cba6f7; }
+    .code-block .value  { color: #a6e3a1; }
+    .code-block .string { color: #fab387; }
+    .code-block .num    { color: #89dceb; }
+    .code-block .edit-me {
+      background: rgba(249,212,90,0.2);
+      border-left: 3px solid #f9d45a;
+      display: block;
+      padding-left: 0.5rem;
+      margin-left: -0.5rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Copy button */
+    .code-wrap { position: relative; }
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem; right: 0.75rem;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.2); }
+    .copy-btn.copied { background: var(--green); }
+
+    /* File tree */
+    .file-tree {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 1.25rem 1.5rem;
+      border-radius: 10px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      line-height: 2;
+    }
+    .file-tree .folder { color: #89b4fa; }
+    .file-tree .file   { color: #a6e3a1; }
+    .file-tree .key    { color: #f9e2af; }
+    .file-tree .arrow  { color: var(--rose); font-weight: bold; }
+
+    /* Cards checklist */
+    .checklist { display: flex; flex-direction: column; gap: 0.75rem; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      background: var(--cream);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .check-item .check-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .check-icon.done  { background: #d1fae5; color: var(--green); }
+    .check-icon.file  { background: #e0e7ff; color: var(--blue); }
+    .check-icon.photo { background: #fde8e8; color: var(--rose); }
+    .check-item strong { display: block; font-weight: 500; font-size: 0.9rem; }
+    .check-item small  { color: var(--light); font-size: 0.82rem; }
+
+    /* Alert boxes */
+    .alert {
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      margin: 1rem 0;
+    }
+    .alert-tip   { background: #fef9e7; border: 1px solid #f9d45a; }
+    .alert-info  { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+    .alert-warn  { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; }
+    .alert i { margin-top: 2px; flex-shrink: 0; }
+    .alert-tip i  { color: #d97706; }
+    .alert-info i { color: var(--blue); }
+
+    /* Grid de fotos */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .photo-slot {
+      aspect-ratio: 1;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--light);
+      background: var(--cream);
+      text-align: center;
+      padding: 0.5rem;
+    }
+    .photo-slot i { font-size: 1.5rem; color: var(--rose); }
+    .photo-slot code {
+      background: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+
+    /* Inline code */
+    code.inline {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      color: var(--dark);
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.875rem;
+    }
+    th {
+      background: var(--dark);
+      color: white;
+      padding: 0.6rem 1rem;
+      text-align: left;
+      font-weight: 500;
+    }
+    td { padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); }
+    tr:nth-child(even) td { background: var(--cream); }
+
+    /* TOC highlight */
+    .section-anchor { scroll-margin-top: 2rem; }
+
+    /* Divider */
+    hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+    /* Badge */
+    .badge-tag {
+      display: inline-block;
+      background: var(--dark);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .badge-tag.easy   { background: var(--green); }
+    .badge-tag.medium { background: #d97706; }
+
+    /* Two-col layout inside section */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="guide-header">
+  <div>
+    <h1>🌹 <em>Florea Bloomart</em> — Guía de Edición</h1>
+    <p style="color:rgba(255,255,255,0.5);font-size:0.85rem;margin-top:0.3rem;">Cómo subir fotos y modificar tu web paso a paso</p>
+  </div>
+  <a href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Ver mi web</a>
+</header>
+
+<!-- ══════════ LAYOUT ══════════ -->
+<div class="guide-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h4>Contenido</h4>
+    <ul>
+      <li><a href="#estructura">📁 Estructura de archivos</a></li>
+      <li><a href="#fotos-productos">🖼️ Subir fotos de productos</a></li>
+      <li><a href="#fotos-social">📸 Fotos del Social Wall</a></li>
+      <li><a href="#textos">✏️ Cambiar textos</a></li>
+      <li><a href="#precios">💰 Cambiar precios</a></li>
+      <li><a href="#whatsapp">💬 Configurar WhatsApp</a></li>
+      <li><a href="#instagram">📱 Configurar Instagram</a></li>
+      <li><a href="#colores">🎨 Cambiar colores</a></li>
+      <li><a href="#productos">➕ Agregar productos</a></li>
+      <li><a href="#deploy">🚀 Publicar en internet</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main content -->
+  <main>
+
+    <!-- ══ ESTRUCTURA ══ -->
+    <section class="guide-section section-anchor" id="estructura">
+      <h2><span class="icon">📁</span> Estructura de archivos</h2>
+      <p>Tu proyecto tiene 4 archivos principales. Cada uno tiene una responsabilidad clara.</p>
+
+      <div class="file-tree">
+        <span class="folder">📁 florea-bloomart/</span><br/>
+        &nbsp;&nbsp;<span class="file">📄 index.html</span> &nbsp;&nbsp;<span class="comment">← Estructura de la web (HTML)</span><br/>
+        &nbsp;&nbsp;<span class="file">📄 favicon.svg</span> &nbsp;<span class="comment">← Ícono de la pestaña del navegador</span><br/>
+        &nbsp;&nbsp;<span class="folder">📁 css/</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">📄 styles.css</span> &nbsp;<span class="comment">← Todos los colores, fuentes y diseño</span><br/>
+        &nbsp;&nbsp;<span class="folder">📁 js/</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">📄 products.js</span> &nbsp;<span class="arrow">← ✏️ AQUÍ cambias productos, precios, fotos</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">📄 main.js</span> &nbsp;&nbsp;&nbsp;<span class="arrow">← ✏️ AQUÍ cambias WhatsApp e Instagram</span><br/>
+        &nbsp;&nbsp;<span class="folder">📁 assets/</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="folder">📁 images/</span>&nbsp;<span class="arrow">← 📸 AQUÍ van TODAS tus fotos</span>
+      </div>
+
+      <div class="alert alert-tip">
+        <i class="fas fa-lightbulb"></i>
+        <div><strong>Regla de oro:</strong> El 90% de tus ediciones serán solo en <code class="inline">js/products.js</code> y <code class="inline">js/main.js</code>. No necesitas tocar HTML ni CSS para el día a día.</div>
+      </div>
+    </section>
+
+    <!-- ══ FOTOS PRODUCTOS ══ -->
+    <section class="guide-section section-anchor" id="fotos-productos">
+      <h2><span class="icon">🖼️</span> Subir fotos de productos <span class="badge-tag easy">Fácil</span></h2>
+      <p>Reemplaza los emojis por tus fotos reales de flores eternas.</p>
+
+      <h3>Paso 1 — Prepara tus fotos</h3>
+      <div class="checklist">
+        <div class="check-item">
+          <div class="check-icon photo"><i class="fas fa-crop-alt"></i></div>
+          <div><strong>Formato cuadrado preferido</strong><small>Ideal 800×800px o 1000×1000px. Formato JPG o WebP.</small></div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon photo"><i class="fas fa-weight-hanging"></i></div>
+          <div><strong>Peso máximo por foto: 300 KB</strong><small>Usa <a href="https://squoosh.app" target="_blank">squoosh.app</a> para comprimir sin perder calidad.</small></div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon photo"><i class="fas fa-font"></i></div>
+          <div><strong>Nombres sin espacios ni tildes</strong><small>✅ cupula-rose-gold.jpg &nbsp; ❌ Cúpula Rose Gold.jpg</small></div>
+        </div>
+      </div>
+
+      <h3>Paso 2 — Copia las fotos a la carpeta correcta</h3>
+      <p>Coloca todas tus fotos aquí:</p>
+      <div class="file-tree">
+        📁 assets/<br/>
+        &nbsp;&nbsp;📁 images/<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="arrow">⬅ aquí van tus fotos</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">cupula-rose-gold.jpg</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">cupula-black-velvet.jpg</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">ramo-blush.jpg</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="file">... etc.</span>
+      </div>
+
+      <h3>Paso 3 — Asigna la foto en products.js</h3>
+      <p>Abre <code class="inline">js/products.js</code> y cambia la línea <code class="inline">imagen:</code> de cada producto:</p>
+
+      <div class="code-wrap">
+        <div class="code-block">
+<span class="comment">// ANTES (sin foto — usa emoji):</span>
+<span class="key">imagen</span>: <span class="string">null</span>,
+
+<span class="comment">// DESPUÉS (con tu foto real):</span>
+<span class="edit-me"><span class="key">imagen</span>: <span class="string">"assets/images/cupula-rose-gold.jpg"</span>,</span>
+<span class="comment">// El emoji se usa de respaldo si la foto no carga</span>
+<span class="key">emoji</span>: <span class="string">"🌹"</span>,
+        </div>
+        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+      </div>
+
+      <div class="alert alert-info">
+        <i class="fas fa-magic"></i>
+        <div><strong>Fallback automático:</strong> Si el nombre de la foto está mal escrito o la foto no existe, el sitio muestra el emoji automáticamente. No se rompe nada.</div>
+      </div>
+
+      <h3>Nomenclatura de fotos sugerida</h3>
+      <div class="photo-grid">
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 1</span><code>cupula-rose-gold.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 2</span><code>cupula-black-velvet.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 3</span><code>cupula-aurora.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 4</span><code>cupula-golden.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 5</span><code>ramo-blush.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 6</span><code>ramo-scarlet.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 7</span><code>ramo-lavender.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 8</span><code>ramo-gardenia.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 9</span><code>caja-obsidian.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 10</span><code>caja-rose-quartz.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 11</span><code>caja-gold-hexagon.jpg</code></div>
+        <div class="photo-slot"><i class="fas fa-camera"></i><span>Producto 12</span><code>caja-emerald.jpg</code></div>
+      </div>
+    </section>
+
+    <!-- ══ FOTOS SOCIAL WALL ══ -->
+    <section class="guide-section section-anchor" id="fotos-social">
+      <h2><span class="icon">📸</span> Fotos del Social Wall (Instagram)</h2>
+      <p>El Social Wall muestra 12 fotos de tu Instagram. Puedes usar imágenes locales O links directos a tus posts.</p>
+
+      <h3>Opción A — Fotos locales (recomendado)</h3>
+      <p>Copia tus screenshots de Instagram en <code class="inline">assets/images/</code> y edita <code class="inline">js/main.js</code>:</p>
+
+      <div class="code-wrap">
+        <div class="code-block">
+<span class="comment">// En js/main.js — busca SOCIAL_POSTS y edita así:</span>
+{ <span class="key">imagen</span>: <span class="edit-me"><span class="string">"assets/images/insta-1.jpg"</span></span>,  <span class="comment">// ← tu foto</span>
+  <span class="key">emoji</span>: <span class="string">"🌹"</span>,                    <span class="comment">// ← respaldo si falla</span>
+  <span class="key">bg</span>: <span class="string">"linear-gradient(135deg,#fde8e8,#f5c6c0)"</span>,
+  <span class="key">label</span>: <span class="string">"Rose Gold Dome"</span>,
+  <span class="key">url</span>: <span class="edit-me"><span class="string">"https://www.instagram.com/p/TU_POST_ID/"</span></span> <span class="comment">← link del post</span>
+},
+        </div>
+        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+      </div>
+
+      <h3>Opción B — Placeholder emojis (sin fotos)</h3>
+      <p>Deja <code class="inline">imagen: null</code> y cambia solo la URL del post de Instagram:</p>
+      <div class="code-wrap">
+        <div class="code-block">
+{ <span class="key">imagen</span>: <span class="string">null</span>,                     <span class="comment">// ← sin foto, usa emoji</span>
+  <span class="key">emoji</span>: <span class="string">"🌹"</span>,
+  <span class="key">url</span>: <span class="edit-me"><span class="string">"https://www.instagram.com/p/TU_POST_ID/"</span></span> },
+        </div>
+      </div>
+
+      <div class="alert alert-tip">
+        <i class="fas fa-lightbulb"></i>
+        <div>Para encontrar el link de un post de Instagram: abre el post en el navegador y copia la URL. Ejemplo: <code class="inline">https://www.instagram.com/p/ABC123/</code></div>
+      </div>
+    </section>
+
+    <!-- ══ TEXTOS ══ -->
+    <section class="guide-section section-anchor" id="textos">
+      <h2><span class="icon">✏️</span> Cambiar textos del sitio <span class="badge-tag easy">Fácil</span></h2>
+      <p>Estos son los textos más importantes que querrás personalizar.</p>
+
+      <h3>Textos de productos (nombre, descripción)</h3>
+      <p>Abre <code class="inline">js/products.js</code>. Cambia los campos que necesites:</p>
+
+      <div class="code-wrap">
+        <div class="code-block">
+{
+  <span class="key">id</span>: <span class="num">1</span>,
+  <span class="edit-me"><span class="key">nombre</span>: <span class="string">"Rose Gold Eternal Dome"</span>,</span>    <span class="comment">← Nombre del producto</span>
+  <span class="key">categoria</span>: <span class="string">"Cúpulas"</span>,               <span class="comment">← Cúpulas | Ramos | Cajas</span>
+  <span class="edit-me"><span class="key">descripcion</span>: <span class="string">"Tu descripción larga..."</span>,</span>  <span class="comment">← Modal</span>
+  <span class="edit-me"><span class="key">descripcionCorta</span>: <span class="string">"Texto corto..."</span>,</span>    <span class="comment">← Tarjeta</span>
+  <span class="edit-me"><span class="key">badge</span>: <span class="string">"Bestseller"</span>,</span>                <span class="comment">← null para quitar etiqueta</span>
+},
+        </div>
+        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+      </div>
+
+      <h3>Textos generales del sitio</h3>
+      <p>Abre <code class="inline">index.html</code> y busca con <kbd>Ctrl+F</kbd> (o <kbd>Cmd+F</kbd> en Mac) el texto que quieras cambiar:</p>
+
+      <table>
+        <tr><th>Qué cambiar</th><th>Busca en index.html</th></tr>
+        <tr><td>Título del Hero</td><td><code class="inline">El tiempo se detiene</code></td></tr>
+        <tr><td>Subtítulo del Hero</td><td><code class="inline">Rosas preservadas artesanalmente</code></td></tr>
+        <tr><td>Barra de anuncios</td><td><code class="inline">announcement-bar</code></td></tr>
+        <tr><td>Teléfono de contacto</td><td><code class="inline">+57 300 000 0000</code></td></tr>
+        <tr><td>Email de contacto</td><td><code class="inline">hola@florea-bloomart.com</code></td></tr>
+        <tr><td>Historia (Sobre nosotros)</td><td><code class="inline">Nacidas del amor</code></td></tr>
+        <tr><td>Testimonio 1</td><td><code class="inline">Pedí la Cúpula Rosé Gold</code></td></tr>
+      </table>
+    </section>
+
+    <!-- ══ PRECIOS ══ -->
+    <section class="guide-section section-anchor" id="precios">
+      <h2><span class="icon">💰</span> Cambiar precios <span class="badge-tag easy">Fácil</span></h2>
+      <p>Todos los precios están centralizados en <code class="inline">js/products.js</code>. El formato moneda se aplica automáticamente.</p>
+
+      <div class="code-wrap">
+        <div class="code-block">
+<span class="comment">// js/products.js — cambia solo el número:</span>
+{
+  <span class="key">nombre</span>: <span class="string">"Rose Gold Eternal Dome"</span>,
+  <span class="edit-me"><span class="key">precio</span>: <span class="num">249000</span>,</span>  <span class="comment">← Escribe el precio SIN puntos ni comas</span>
+  <span class="key">moneda</span>: <span class="string">"COP"</span>,  <span class="comment">← Cambia a "USD", "EUR", "MXN" si necesitas</span>
+},
+        </div>
+        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+      </div>
+
+      <div class="two-col">
+        <div class="alert alert-tip" style="margin:0;">
+          <i class="fas fa-check-circle"></i>
+          <div><strong>COP</strong> → muestra $249.000<br/><strong>USD</strong> → muestra $249<br/><strong>EUR</strong> → muestra €249</div>
+        </div>
+        <div class="alert alert-warn" style="margin:0;">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div>No pongas puntos ni comas en el número. Solo escribe <code class="inline">249000</code>, no <code class="inline">249.000</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ WHATSAPP ══ -->
+    <section class="guide-section section-anchor" id="whatsapp">
+      <h2><span class="icon">💬</span> Configurar WhatsApp <span class="badge-tag easy">Fácil</span></h2>
+      <p>El botón flotante de WhatsApp y los mensajes de pedido se configuran en <strong>2 líneas</strong> dentro de <code class="inline">js/main.js</code>.</p>
+
+      <h3>¿Cuál es mi número de WhatsApp?</h3>
+      <p>El formato es: <strong>código del país + número sin espacios ni símbolos</strong></p>
+
+      <table>
+        <tr><th>País</th><th>Código</th><th>Ejemplo</th></tr>
+        <tr><td>Colombia</td><td>57</td><td><code class="inline">573001234567</code></td></tr>
+        <tr><td>México</td><td>52</td><td><code class="inline">5215512345678</code></td></tr>
+        <tr><td>España</td><td>34</td><td><code class="inline">34612345678</code></td></tr>
+        <tr><td>Argentina</td><td>54</td><td><code class="inline">541112345678</code></td></tr>
+        <tr><td>Chile</td><td>56</td><td><code class="inline">56912345678</code></td></tr>
+      </table>
+
+      <h3>Editar en main.js</h3>
+      <p>Abre <code class="inline">js/main.js</code> y busca la sección <code class="inline">CONFIG</code> al inicio del archivo:</p>
+
+      <div class="code-wrap">
+        <div class="code-block">
+<span class="comment">// js/main.js — líneas 5-9 (al inicio del archivo)</span>
+<span class="key">const</span> CONFIG = {
+  <span class="key">instagramUrl</span>: <span class="string">"https://www.instagram.com/florea.bloomart"</span>,
+  <span class="edit-me"><span class="key">whatsappNumber</span>: <span class="string">"573001234567"</span>,</span>  <span class="comment">← TU número aquí</span>
+  <span class="edit-me"><span class="key">whatsappMessage</span>: <span class="string">"Hola, me gustaría saber más sobre sus flores eternas ✨"</span>,</span>
+};
+        </div>
+        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+      </div>
+
+      <p>También actualiza el número en <code class="inline">index.html</code>. Busca y reemplaza todas las ocurrencias de <code class="inline">573000000000</code> con tu número real.</p>
+    </section>
+
+    <!-- ══ INSTAGRAM ══ -->
+    <section class="guide-section section-anchor" id="instagram">
+      <h2><span class="icon">📱</span> Configurar Instagram</h2>
+      <p>Hay 2 lugares donde configurar tu Instagram.</p>
+
+      <h3>1. URL del perfil (va en CONFIG)</h3>
+      <div class="code-wrap">
+        <div class="code-block">
+<span class="comment">// js/main.js</span>
+<span class="key">const</span> CONFIG = {
+  <span class="edit-me"><span class="key">instagramUrl</span>: <span class="string">"https://www.instagram.com/TU_USUARIO"</span>,</span>
+  ...
+};
+        </div>
+      </div>
+
+      <h3>2. Nombre de usuario en el Social Wall</h3>
+      <p>Busca en <code class="inline">index.html</code> el texto <code class="inline">@florea.bloomart</code> y cámbialo por tu @ real.</p>
+
+      <h3>3. Links individuales por post</h3>
+      <p>En <code class="inline">js/main.js</code> busca <code class="inline">SOCIAL_POSTS</code> y agrega la URL de cada post:</p>
+      <div class="code-wrap">
+        <div class="code-block">
+{ <span class="key">imagen</span>: <span class="string">"assets/images/insta-1.jpg"</span>,
+  <span class="key">label</span>: <span class="string">"Cúpula Rose Gold"</span>,
+  <span class="edit-me"><span class="key">url</span>: <span class="string">"https://www.instagram.com/p/POSTID123/"</span> },</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ COLORES ══ -->
+    <section class="guide-section section-anchor" id="colores">
+      <h2><span class="icon">🎨</span> Cambiar colores y fuentes <span class="badge-tag medium">Intermedio</span></h2>
+      <p>Todos los colores están centralizados en variables CSS al inicio de <code class="inline">css/styles.css</code>. Solo edita ese bloque y todo el sitio se actualiza.</p>
+
+      <div class="code-wrap">
+        <div class="code-block">
+<span class="comment">/* css/styles.css — líneas 1-15 */</span>
+<span class="key">:root</span> {
+  <span class="comment">/* Cambia estos colores para re-temear todo el sitio */</span>
+  <span class="edit-me"><span class="key">--color-ivory</span>:      <span class="string">#faf8f5</span>; <span class="comment">/* fondo principal */</span></span>
+  <span class="edit-me"><span class="key">--color-rose</span>:       <span class="string">#c8847c</span>; <span class="comment">/* color acento (links, botones)</span></span>
+  <span class="edit-me"><span class="key">--color-gold</span>:       <span class="string">#c9a96e</span>; <span class="comment">/* dorado (subtítulos, detalles)</span></span>
+  <span class="edit-me"><span class="key">--color-dark</span>:       <span class="string">#1a1a1a</span>; <span class="comment">/* botones negros, header */</span></span>
+  <span class="edit-me"><span class="key">--font-display</span>: <span class="string">'Cormorant Garamond'</span>, serif; <span class="comment">/* fuente títulos */</span></span>
+  <span class="edit-me"><span class="key">--font-body</span>:    <span class="string">'Jost'</span>, sans-serif;          <span class="comment">/* fuente texto */</span></span>
+}
+        </div>
+        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+      </div>
+
+      <div class="alert alert-tip">
+        <i class="fas fa-lightbulb"></i>
+        <div>Para encontrar un color diferente, usa <a href="https://coolors.co" target="_blank">coolors.co</a> o el selector de color de Chrome DevTools (F12 → click en cualquier color).</div>
+      </div>
+
+      <h3>Cambiar la fuente</h3>
+      <p>Si quieres otra fuente, ve a <a href="https://fonts.google.com" target="_blank">fonts.google.com</a>, elige una, copia el link <code class="inline">&lt;link&gt;</code> y pégalo en el <code class="inline">&lt;head&gt;</code> de <code class="inline">index.html</code>, luego actualiza las variables en CSS.</p>
+    </section>
+
+    <!-- ══ AGREGAR PRODUCTOS ══ -->
+    <section class="guide-section section-anchor" id="productos">
+      <h2><span class="icon">➕</span> Agregar / quitar productos <span class="badge-tag medium">Intermedio</span></h2>
+      <p>Para agregar un producto, copia este bloque completo en <code class="inline">js/products.js</code> dentro del array <code class="inline">PRODUCTS</code>:</p>
+
+      <div class="code-wrap">
+        <div class="code-block">
+<span class="comment">// Pega esto dentro del array PRODUCTS en js/products.js</span>
+{
+  <span class="edit-me"><span class="key">id</span>: <span class="num">13</span>,</span>                  <span class="comment">← número único (uno más que el último)</span>
+  <span class="edit-me"><span class="key">nombre</span>: <span class="string">"Nombre de tu producto"</span>,</span>
+  <span class="edit-me"><span class="key">categoria</span>: <span class="string">"Cúpulas"</span>,</span>    <span class="comment">← Cúpulas | Ramos | Cajas</span>
+  <span class="edit-me"><span class="key">precio</span>: <span class="num">199000</span>,</span>
+  <span class="key">moneda</span>: <span class="string">"COP"</span>,
+  <span class="edit-me"><span class="key">imagen</span>: <span class="string">"assets/images/mi-foto.jpg"</span>,</span>  <span class="comment">← o null</span>
+  <span class="key">emoji</span>: <span class="string">"🌸"</span>,
+  <span class="edit-me"><span class="key">gradiente</span>: <span class="string">"linear-gradient(135deg, #ffe4e1, #ffb6c1)"</span>,</span>
+  <span class="edit-me"><span class="key">badge</span>: <span class="string">"Nuevo"</span>,</span>           <span class="comment">← o null para sin etiqueta</span>
+  <span class="key">badgeType</span>: <span class="string">"new"</span>,       <span class="comment">← "new" (rosa) | "sale" (dorado)</span>
+  <span class="edit-me"><span class="key">descripcion</span>: <span class="string">"Descripción larga para el modal..."</span>,</span>
+  <span class="edit-me"><span class="key">descripcionCorta</span>: <span class="string">"Texto corto para la tarjeta."</span>,</span>
+},
+        </div>
+        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+      </div>
+
+      <h3>Para quitar un producto</h3>
+      <p>Elimina todo el bloque <code class="inline">{ ... },</code> correspondiente en <code class="inline">js/products.js</code>.</p>
+
+      <h3>Generador de gradientes para el fondo de la tarjeta</h3>
+      <p>Si no tienes foto para un producto, elige un gradiente bonito en <a href="https://cssgradient.io" target="_blank">cssgradient.io</a> y pégalo en el campo <code class="inline">gradiente</code>.</p>
+    </section>
+
+    <!-- ══ DEPLOY ══ -->
+    <section class="guide-section section-anchor" id="deploy">
+      <h2><span class="icon">🚀</span> Publicar en internet</h2>
+      <p>Esta web es completamente estática (HTML + CSS + JS). Puedes publicarla gratis en varios servicios.</p>
+
+      <h3>Opción 1 — Netlify (recomendado, gratis)</h3>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Ve a netlify.com</strong><p>Crea una cuenta gratuita.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Arrastra tu carpeta</strong><p>En el dashboard, arrastra toda la carpeta del proyecto al área de drop de Netlify.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Obtén tu URL</strong><p>Netlify te da una URL como <code class="inline">https://florea-bloomart.netlify.app</code> en segundos.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Dominio personalizado (opcional)</strong><p>En Netlify → Domain Settings → agrega tu dominio propio.</p></div></div>
+      </div>
+
+      <h3>Opción 2 — GitHub Pages (gratis)</h3>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Crea repositorio en GitHub</strong><p>Sube todos los archivos a un repositorio público.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Activa Pages</strong><p>Settings → Pages → Branch: main → Guardar.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>URL lista</strong><p>Tu web estará en <code class="inline">https://TU-USUARIO.github.io/REPO/</code></p></div></div>
+      </div>
+
+      <h3>Opción 3 — Hosting compartido (cPanel)</h3>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Conecta por FTP</strong><p>Usa FileZilla con los datos de tu hosting.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Sube la carpeta</strong><p>Copia todos los archivos a la carpeta <code class="inline">public_html/</code></p></div></div>
+      </div>
+
+      <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i>
+        <div>Recuerda subir también la carpeta <code class="inline">assets/images/</code> con todas tus fotos. Sin esto, las imágenes no cargarán en el servidor.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer style="background:var(--dark);color:rgba(255,255,255,0.4);text-align:center;padding:1.5rem;font-size:0.8rem;">
+  Florea Bloomart — Guía de Edición &nbsp;|&nbsp; Generado con ❤️ para tu marca
+</footer>
+
+<script>
+  function copyCode(btn) {
+    const block = btn.previousElementSibling;
+    const text = block.innerText;
+    navigator.clipboard?.writeText(text).then(() => {
+      btn.textContent = "✓ Copiado";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = "Copiar";
+        btn.classList.remove("copied");
+      }, 2000);
+    });
+  }
+
+  // Highlight active sidebar link on scroll
+  const sections = document.querySelectorAll(".section-anchor");
+  const links    = document.querySelectorAll(".sidebar a");
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove("active"));
+        const active = document.querySelector(`.sidebar a[href="#${e.target.id}"]`);
+        active?.classList.add("active");
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
